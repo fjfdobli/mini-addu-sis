@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
       r: "0",
       e: "15",
       sched: "* 2:05P-4:35P F605 TTh *",
-      teacher: "DE JESUS, DWIGHT IAN",
+      teacher: "SANTOS, MARIA",
       section: "InTech 2-B",
       enrollable: "Yes",
       unblocked: "Yes"

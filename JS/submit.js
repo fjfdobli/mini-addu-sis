@@ -1,8 +1,8 @@
 document.addEventListener("DOMContentLoaded", function () {
     const submitList = [
         {
-            code: "128848",
-            studentName: "FERDINAND, EDWARD LAWRENCE",
+            code: "000000",
+            studentName: "DELA CRUZ, JUAN",
             final: "",
             grdType: "NEW",
             yearLvl: "2",
