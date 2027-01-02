@@ -70,7 +70,7 @@ const tableData = [
     schedule: '* 2:05P-4:35P F605 TTh *',
     teacher: 'SANTOS, MARIA',
     unit: '3/5',
-    required: '<img src="./images/check.png" alt="Check Image" class="mx-auto">'
+    required: '<img src="./images/check.png" alt="Yes" class="mx-auto">'
   },
 ]
 
