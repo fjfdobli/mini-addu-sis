@@ -106,9 +106,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const createCheckboxCell = (value) => {
       const newCell = document.createElement("td")
       newCell.classList.add("text-center", "border", "px-4", "py-2")
+      if (value !== "Yes") {
+        newCell.textContent = "No"
+        return newCell
+      }
       const checkboxImg = document.createElement("img")
-      checkboxImg.src = value === "Yes" ? "./images/check.png" : "./images/cross.png"
-      checkboxImg.alt = value === "Yes" ? "Checked" : "Unchecked"
+      checkboxImg.src = "./images/check.png"
+      checkboxImg.alt = "Yes"
       checkboxImg.style.verticalAlign = "middle"
       newCell.appendChild(checkboxImg)
       return newCell
