@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
     submitData.appendChild(submitTableHeader)
 
     const selectedGrades = {};
+    const GRADES = ["A", "B+", "B", "C+", "C", "D", "F", "FD", "WP"]
 
     for (let submit of submitList) {
         const newRow = submitData.insertRow()
@@ -38,17 +39,10 @@ document.addEventListener("DOMContentLoaded", function () {
             <td class="border px-4 py-2 text-center">${submit.studentName}</td>
             <td class="border px-4 py-2 text-center">
                 <div class="relative">
-                    <button class="grade-button cursor-pointer">⌄</button>
+                    <strong class="selected-grade"></strong>
+                    <button type="button" class="grade-button cursor-pointer" aria-expanded="false" aria-label="Choose final grade for ${submit.studentName}">⌄</button>
                     <ul class="grade-list hidden absolute bg-white border border-gray-300 mt-1 py-1 rounded w-20">
-                        <li class="grade-item cursor-pointer">A</li>
-                        <li class="grade-item cursor-pointer">B+</li>
-                        <li class="grade-item cursor-pointer">B</li>
-                        <li class="grade-item cursor-pointer">C+</li>
-                        <li class="grade-item cursor-pointer">C</li>
-                        <li class="grade-item cursor-pointer">D</li>
-                        <li class="grade-item cursor-pointer">F</li>
-                        <li class="grade-item cursor-pointer">FD</li>
-                        <li class="grade-item cursor-pointer">WP</li>
+                        ${GRADES.map(grade => `<li><button type="button" class="grade-item cursor-pointer w-full">${grade}</button></li>`).join('')}
                     </ul>
                 </div>
             </td>
@@ -61,42 +55,37 @@ document.addEventListener("DOMContentLoaded", function () {
         selectedGrades[submit.code] = null;
     }
 
-    submitData.addEventListener("mousedown", function (event) {
-        const target = event.target
-        if (target.classList.contains("grade-button")) {
-            const gradeList = target.nextElementSibling
-            gradeList.classList.toggle("hidden")
-        } else if (target.classList.contains("grade-item")) {
-            const clickEvent = new MouseEvent('click', {
-                bubbles: true,
-                cancelable: true,
-                view: window
-            })
-            target.dispatchEvent(clickEvent)
-        }
-    })
-
     submitData.addEventListener("click", function (event) {
-        const target = event.target
-        if (target.classList.contains("grade-item")) {
-            const selectedGrade = target.textContent
-            const parentRow = target.closest("tr")
-            const code = parentRow.cells[0].textContent;
-            const gradeButton = parentRow.querySelector(".grade-button")
-
-            if (selectedGrades[code] !== selectedGrade) {
-                parentRow.cells[2].innerHTML = `<strong>${selectedGrade}</strong>`
-                selectedGrades[code] = selectedGrade;
-                gradeButton.innerHTML = "Change Grade"
-                localStorage.setItem('submittedGrade', selectedGrade)
-                parentRow.cells[2].classList.toggle("text-red-500", isRedGrade(selectedGrade))
-                const gradeList = target.closest(".grade-list")
-                gradeList.classList.add("hidden")
-            } else {
-                const gradeList = target.closest(".grade-list")
-                gradeList.classList.add("hidden")
-            }
+        const gradeButton = event.target.closest(".grade-button")
+        if (gradeButton) {
+            const gradeList = gradeButton.nextElementSibling
+            const opening = gradeList.classList.contains("hidden")
+            gradeList.classList.toggle("hidden", !opening)
+            gradeButton.setAttribute("aria-expanded", String(opening))
+            if (opening) gradeList.querySelector(".grade-item").focus()
+            return
         }
+
+        const gradeItem = event.target.closest(".grade-item")
+        if (!gradeItem) return
+
+        const selectedGrade = gradeItem.textContent
+        const parentRow = gradeItem.closest("tr")
+        const code = parentRow.cells[0].textContent
+        const picker = gradeItem.closest(".relative")
+        const button = picker.querySelector(".grade-button")
+
+        if (selectedGrades[code] !== selectedGrade) {
+            picker.querySelector(".selected-grade").textContent = selectedGrade
+            selectedGrades[code] = selectedGrade
+            button.textContent = "Change Grade"
+            button.setAttribute("aria-label", `Change Grade (now ${selectedGrade})`)
+            localStorage.setItem('submittedGrade', selectedGrade)
+            parentRow.cells[2].classList.toggle("text-red-500", isRedGrade(selectedGrade))
+        }
+        picker.querySelector(".grade-list").classList.add("hidden")
+        button.setAttribute("aria-expanded", "false")
+        button.focus()
     })
 
     function isRedGrade(grade) {

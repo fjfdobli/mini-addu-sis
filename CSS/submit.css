@@ -23,11 +23,12 @@
     z-index: 1;
 }
 
-.grade-list li {
+.grade-list .grade-item {
     padding: 10px;
     cursor: pointer;
 }
 
-.grade-list li:hover {
+.grade-list .grade-item:hover,
+.grade-list .grade-item:focus {
     background-color: #f0f0f0;
 }
